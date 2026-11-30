@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+/* ───────── Design tokens — Luxury editorial × modern tech ───────── */
+@theme {
+  /* Surfaces */
+  --color-canvas: #faf8f3;       /* warm ivory page background */
+  --color-surface: #ffffff;      /* cards */
+  --color-sand: #f3eee4;         /* soft beige bands */
+  --color-mist: #f1f2f5;         /* neutral grey insets */
+
+  /* Ink */
+  --color-navy: #0e1b3d;         /* headings & primary text */
+  --color-navy-2: #18295a;       /* dark panels hover */
+  --color-slate: #45506b;        /* body text */
+  --color-soft: #747d93;         /* tertiary text */
+
+  /* Lines */
+  --color-line: rgb(14 27 61 / 0.09);
+  --color-line-strong: rgb(14 27 61 / 0.18);
+
+  /* Accent — cobalt */
+  --color-cobalt: #2f55f0;
+  --color-cobalt-deep: #1f3fc4;
+  --color-cobalt-soft: #e9eefe;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-display: clamp(3rem, 8vw, 7.25rem);
+  --text-display--line-height: 0.95;
+  --text-h2: clamp(2.1rem, 4.4vw, 3.6rem);
+  --text-h2--line-height: 1.05;
+
+  --shadow-card: 0 1px 2px rgb(14 27 61 / 0.04), 0 8px 24px -12px rgb(14 27 61 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(14 27 61 / 0.04), 0 24px 48px -20px rgb(14 27 61 / 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-canvas text-slate font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { @apply font-display text-navy; }
+  ::selection { background: var(--color-cobalt); color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10; }
+  .eyebrow { @apply font-mono text-xs font-medium uppercase tracking-[0.16em] text-soft; }
+  .accent { @apply text-cobalt; }
+  .card { @apply rounded-3xl border border-line bg-surface shadow-card; }
+  /* faint engineering grid used behind hero & visuals */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(14 27 61 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(14 27 61 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}

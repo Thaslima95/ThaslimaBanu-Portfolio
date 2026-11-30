@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thaslimabanu.netlify.app/sitemap.xml
